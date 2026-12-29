@@ -1,0 +1,6 @@
+{
+  "name": "RasoiSutra",
+  "description": "Personal Kitchen Intelligence Platform to manage pantry ingredients, discover personalised recipes, plan weekly meals, and cook smarter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
