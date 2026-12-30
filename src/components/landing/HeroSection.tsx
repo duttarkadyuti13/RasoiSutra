@@ -2,10 +2,9 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowRight } from 'lucide-react';
-import { ASSETS } from '../../data/assets';
 import { useAuthStore } from '../../store/useAuthStore';
 import { Button } from '../ui/primitives';
-import { SafeImage } from '../ui/SafeImage';
+import { InteractiveSoupBowl } from './InteractiveSoupBowl';
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -50,8 +49,8 @@ export function HeroSection() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+      <div className="relative mx-auto max-w-[1280px] px-5 py-14 sm:px-8 sm:py-18 lg:py-22">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col justify-center">
             <p
               data-hero-reveal
@@ -94,23 +93,7 @@ export function HeroSection() {
           </div>
 
           <div data-hero-reveal className="lg:col-span-6 flex items-stretch">
-            <div className="relative w-full overflow-hidden rounded-[20px] border border-[rgba(242,183,73,0.3)] shadow-2xl">
-              <SafeImage
-                src={ASSETS.heroKitchen}
-                alt="Modern Indian kitchen counter with brass spice dabba, fresh tomatoes, coriander, basmati rice, potatoes, and deep green linen"
-                className="h-full w-full min-h-[290px] sm:min-h-[380px] lg:min-h-[440px] object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#241E1C]/75 via-[#241E1C]/25 to-transparent"
-              />
-              <div className="absolute bottom-5 left-5 right-5 text-[#FAF8F4]">
-                <p className="text-xs font-medium text-[#F2B749]">Taste-First Onboarding</p>
-                <p className="font-display text-lg font-medium leading-snug">
-                  Discover your food personality in under 2 minutes
-                </p>
-              </div>
-            </div>
+            <InteractiveSoupBowl />
           </div>
         </div>
       </div>
