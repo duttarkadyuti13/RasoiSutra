@@ -2,57 +2,26 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Button, SectionHeading } from '../ui/primitives';
+import {
+  AssistantPromptVisual,
+  DigitalTwinVisual,
+  MatchRankingVisual,
+  RegionalIntelligenceVisual,
+  SmartSwapsVisual,
+  UseFirstVisual,
+} from './FeatureBentoVisuals';
 
-const CAPABILITIES = [
-  {
-    index: '01',
-    title: 'Smart Ingredient Management',
-    summary: 'Track fresh vegetables, spices, pulses, and pantry staples with clear quantities and freshness status.',
-    span: 'lg:col-span-2',
-    tone: 'bg-[#FFFFFF] border-[rgba(36,30,28,0.11)]',
-  },
-  {
-    index: '02',
-    title: 'Personalised Recipe Discovery',
-    summary: 'Match dishes against what you actually own, including everyday Indian and English ingredient synonyms.',
-    span: 'lg:col-span-1',
-    tone: 'bg-[#FEF8E8] border-[rgba(196,139,31,0.32)]',
-  },
-  {
-    index: '03',
-    title: 'Cuisine & Taste Intelligence',
-    summary: 'Filter and rank meals by Bengali, North Indian, South Indian, Gujarati, spice comfort, and ingredients you avoid.',
-    span: 'lg:col-span-1',
-    tone: 'bg-[#FDF1E9] border-[rgba(224,122,63,0.28)]',
-  },
-  {
-    index: '04',
-    title: 'Cooking-Time Recommendations',
-    summary: 'Set a realistic time window and surface practical meals that respect busy weekdays and tight schedules.',
-    span: 'lg:col-span-1',
-    tone: 'bg-[#FFFFFF] border-[rgba(36,30,28,0.11)]',
-  },
-  {
-    index: '05',
-    title: 'Use-First Suggestions',
-    summary: 'Flag delicate produce like spinach, paneer, or tomatoes so recipes actively help you cook them sooner.',
-    span: 'lg:col-span-1',
-    tone: 'bg-[#E9F0ED] border-[rgba(45,90,76,0.24)]',
-  },
-  {
-    index: '06',
-    title: 'AI Kitchen Assistance',
-    summary: 'Ask contextual questions about quick dinners, substitutions, and pantry pairings right beside your recipes.',
-    span: 'lg:col-span-2',
-    tone: 'bg-[#FFFFFF] border-[rgba(36,30,28,0.11)]',
-  },
-];
+const cardBase =
+  'group rounded-[20px] p-7 lg:p-8 border border-[rgba(36,30,28,0.06)] transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#2D5A4C]/55';
 
 export function SolutionSection() {
   return (
-    <section id="features" className="py-20 sm:py-24 bg-[#F4EFE7] border-y border-[rgba(36,30,28,0.08)]">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <section
+      id="features"
+      className="py-20 sm:py-24 bg-[#F7F5EF] border-y border-[rgba(110,101,95,0.12)]"
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <SectionHeading
             kicker="One Connected Kitchen System"
             title="Every capability works from the same pantry context."
@@ -66,27 +35,104 @@ export function SolutionSection() {
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {CAPABILITIES.map((cap) => (
-            <div
-              key={cap.index}
-              className={`rounded-[16px] border p-6 flex flex-col justify-between min-h-[190px] ${cap.span} ${cap.tone}`}
+        {/* Outer rounded white editorial frame matching reference structure */}
+        <div className="rounded-[28px] bg-white p-5 sm:p-6 border border-[rgba(110,101,95,0.16)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:auto-rows-[minmax(250px,auto)]">
+            {/* Card 1: Top-Left Tall (1 col, 2 rows) — Kitchen Digital Twin */}
+            <article
+              className={`${cardBase} lg:col-span-1 lg:row-span-2 bg-[#E8EFE9] flex flex-col justify-between`}
             >
-              <span className="font-mono-nums text-xs font-medium text-[#2D5A4C]">
-                {cap.index}
-              </span>
-              <div className="mt-8">
-                <h3 className="font-display text-xl font-semibold text-[#241E1C] leading-snug">
-                  {cap.title}
+              <div>
+                <h3 className="font-display text-[24px] lg:text-[26px] font-bold tracking-[-0.025em] leading-[1.15] text-[#241E1C]">
+                  Kitchen Digital Twin
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5A524C]">
-                  {cap.summary}
+              </div>
+
+              <DigitalTwinVisual />
+
+              <p className="text-[14px] lg:text-[15px] leading-[1.5] text-[#6E655F]">
+                Track what is actually in your kitchen. Add items manually or confirm AI photo detections with custom quantities and dates.
+              </p>
+            </article>
+
+            {/* Card 2: Top-Right Wide (2 cols, 1 row) — Explainable Match Ranking */}
+            <article
+              className={`${cardBase} md:col-span-2 lg:col-span-2 lg:row-span-1 bg-[#F6EAE6] grid grid-cols-1 sm:grid-cols-12 gap-6 items-center`}
+            >
+              <div className="sm:col-span-5 flex flex-col justify-center">
+                <h3 className="font-display text-[22px] lg:text-[25px] font-bold tracking-[-0.025em] leading-[1.18] text-[#241E1C]">
+                  Explainable Match Ranking
+                </h3>
+                <p className="mt-3 text-[14px] lg:text-[15px] leading-[1.5] text-[#6E655F]">
+                  Recipes ranked by real ingredient availability, cooking time, and personal taste—with hard allergy and dietary gates enforced first.
                 </p>
               </div>
-            </div>
-          ))}
+              <div className="sm:col-span-7 flex items-center justify-center sm:justify-end">
+                <MatchRankingVisual />
+              </div>
+            </article>
+
+            {/* Card 3: Middle-Center Square (1 col, 1 row) — Use-First Priority */}
+            <article
+              className={`${cardBase} lg:col-span-1 lg:row-span-1 bg-[#FBF3DF] flex flex-col`}
+            >
+              <h3 className="font-display text-[22px] lg:text-[24px] font-bold tracking-[-0.025em] leading-[1.18] text-[#241E1C]">
+                Use-First Priority
+              </h3>
+              <p className="mt-2.5 text-[14px] lg:text-[15px] leading-[1.5] text-[#6E655F]">
+                Surface recipes that use expiring produce first, with clear estimated freshness cues.
+              </p>
+              <UseFirstVisual />
+            </article>
+
+            {/* Card 4: Middle-Right Square (1 col, 1 row) — Regional Kitchen Intelligence */}
+            <article
+              className={`${cardBase} lg:col-span-1 lg:row-span-1 bg-[#EDF2E8] flex flex-col justify-between`}
+            >
+              <RegionalIntelligenceVisual />
+              <div>
+                <h3 className="font-display text-[22px] lg:text-[24px] font-bold tracking-[-0.025em] leading-[1.18] text-[#241E1C]">
+                  Regional Kitchen Intelligence
+                </h3>
+                <p className="mt-2 text-[14px] lg:text-[15px] leading-[1.5] text-[#6E655F]">
+                  Understands Indian ingredient aliases, regional dishes, and personal spice tolerance.
+                </p>
+              </div>
+            </article>
+
+            {/* Card 5: Bottom-Left Wide (2 cols, 1 row) — Smart Swaps & Cook Mode */}
+            <article
+              className={`${cardBase} md:col-span-2 lg:col-span-2 lg:row-span-1 bg-[#F7ECE3] grid grid-cols-1 sm:grid-cols-12 gap-6 items-center`}
+            >
+              <div className="sm:col-span-5 flex flex-col justify-center">
+                <h3 className="font-display text-[22px] lg:text-[25px] font-bold tracking-[-0.025em] leading-[1.18] text-[#241E1C]">
+                  Smart Swaps &amp; Cook Mode
+                </h3>
+                <p className="mt-3 text-[14px] lg:text-[15px] leading-[1.5] text-[#6E655F]">
+                  Missing an ingredient? Get recipe-aware substitutions with clear flavour and texture notes, plus step-by-step cooking guidance.
+                </p>
+              </div>
+              <div className="sm:col-span-7 flex items-center justify-center sm:justify-end">
+                <SmartSwapsVisual />
+              </div>
+            </article>
+
+            {/* Card 6: Bottom-Right Square (1 col, 1 row) — Ask, Plan & Shop */}
+            <article
+              className={`${cardBase} lg:col-span-1 lg:row-span-1 bg-[#EFECE6] flex flex-col`}
+            >
+              <h3 className="font-display text-[22px] lg:text-[24px] font-bold tracking-[-0.025em] leading-[1.18] text-[#241E1C]">
+                Ask, Plan &amp; Shop
+              </h3>
+              <p className="mt-2.5 text-[14px] lg:text-[15px] leading-[1.5] text-[#6E655F]">
+                Query your pantry in plain language and auto-build shopping lists for missing items.
+              </p>
+              <AssistantPromptVisual />
+            </article>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+

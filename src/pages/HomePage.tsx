@@ -3,11 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BenefitsSection } from '../components/landing/BenefitsSection';
 import { FaqSection } from '../components/landing/FaqSection';
-import { FeaturesRoadmapSection } from '../components/landing/FeaturesRoadmapSection';
 import { HeroSection } from '../components/landing/HeroSection';
 import { HowItWorksSection } from '../components/landing/HowItWorksSection';
-import { PersonalisationSection } from '../components/landing/PersonalisationSection';
-import { ProblemSection } from '../components/landing/ProblemSection';
 import { QuizIntroSection } from '../components/landing/QuizIntroSection';
 import { SolutionSection } from '../components/landing/SolutionSection';
 
@@ -48,19 +45,10 @@ export function HomePage() {
         <QuizIntroSection />
       </div>
       <div data-reveal-section>
-        <ProblemSection />
-      </div>
-      <div data-reveal-section>
         <SolutionSection />
       </div>
       <div data-reveal-section>
         <HowItWorksSection />
-      </div>
-      <div data-reveal-section>
-        <PersonalisationSection />
-      </div>
-      <div data-reveal-section>
-        <FeaturesRoadmapSection />
       </div>
       <div data-reveal-section>
         <BenefitsSection />

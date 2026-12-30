@@ -51,6 +51,44 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#CFC8C0]">
               A Personal Kitchen Intelligence Platform connecting your pantry ingredients, regional tastes, and cooking time to make every meal thoughtful and effortless.
             </p>
+            <div className="mt-5 flex items-center gap-3">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[rgba(250,248,244,0.16)] text-[#DDD6CE] transition-colors hover:border-[#F2B749] hover:bg-[rgba(242,183,73,0.08)] hover:text-[#F2B749]"
+              >
+                <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[rgba(250,248,244,0.16)] text-[#DDD6CE] transition-colors hover:border-[#F2B749] hover:bg-[rgba(242,183,73,0.08)] hover:text-[#F2B749]"
+              >
+                <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[rgba(250,248,244,0.16)] text-[#DDD6CE] transition-colors hover:border-[#F2B749] hover:bg-[rgba(242,183,73,0.08)] hover:text-[#F2B749]"
+              >
+                <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="4" />
+                  <polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <div className="md:col-span-2">
@@ -68,8 +106,6 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-[#F2B749] mb-4">Features</h3>
             <ul className="space-y-2.5 text-sm text-[#DDD6CE]">
               <li><a href="/#how-it-works" className="hover:text-white transition-colors">How It Works</a></li>
-              <li><a href="/#personalisation" className="hover:text-white transition-colors">Taste Personalisation</a></li>
-              <li><a href="/#roadmap" className="hover:text-white transition-colors">Implemented & Planned</a></li>
               <li><Link to="/preferences" className="hover:text-white transition-colors">Cuisine & Spice Setup</Link></li>
               <li><a href="/#faq" className="hover:text-white transition-colors">FAQ</a></li>
             </ul>
