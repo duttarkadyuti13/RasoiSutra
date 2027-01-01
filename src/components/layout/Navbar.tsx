@@ -65,7 +65,7 @@ export function Navbar() {
           : 'bg-[#FAF8F4] border-[rgba(36,30,28,0.08)]'
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-4 sm:px-8">
         {/* Zone 1: Brand mark */}
         <Link
           to={isAuthenticated && currentUser?.onboardingCompleted ? '/dashboard' : '/'}
@@ -79,7 +79,7 @@ export function Navbar() {
         {!isOnboardingRoute && (
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-7"
+            className="hidden lg:flex items-center gap-8"
           >
             {isAuthenticated && isWorkspaceRoute
               ? APP_LINKS.map((link) => (
@@ -134,7 +134,7 @@ export function Navbar() {
                   type="button"
                   onClick={handleLogout}
                   aria-label="Log out"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-[rgba(36,30,28,0.14)] px-3 text-xs font-semibold text-[#5A524C] hover:border-[#C48B1F] hover:text-[#241E1C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[rgba(36,30,28,0.14)] px-4 text-[13px] font-semibold text-[#5A524C] hover:border-[#C48B1F] hover:text-[#241E1C] active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   Log Out
@@ -169,7 +169,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex lg:hidden h-10 w-10 items-center justify-center rounded-[10px] border border-[#C48B1F]/60 text-[#241E1C] cursor-pointer"
+          className="flex lg:hidden h-10 w-10 items-center justify-center rounded-[8px] border border-[#C48B1F]/60 text-[#241E1C] active:scale-90 transition-transform cursor-pointer"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

@@ -14,7 +14,12 @@ import {
   UserPreferences,
 } from '../types';
 
+const seed = kitchenService.getSeedSnapshot();
+const DEMO_PANTRY_IDS = new Set(seed.pantry.map((item) => item.id));
+
 interface KitchenState {
+  activeUserId: string | null;
+  pantryByUser: Record<string, PantryItem[]>;
   pantry: PantryItem[];
   recipes: Recipe[];
   preferences: UserPreferences;
@@ -23,6 +28,10 @@ interface KitchenState {
   savedRecipeIds: string[];
   assistantMessages: AssistantMessage[];
   activeRecipeId: string | null;
+
+  // User scoping
+  syncActiveUser: (userId: string | null) => void;
+  initializeEmptyUserPantry: (userId: string) => void;
 
   // UI Modal controls
   openRecipeModal: (recipeId: string) => void;
@@ -55,27 +64,53 @@ interface KitchenState {
   sendAssistantPrompt: (prompt: string) => void;
   clearAssistantHistory: () => void;
 
-  // Demo reset
+  // Demo reset (explicit user action only)
   resetToDemoData: () => void;
 }
-
-const seed = kitchenService.getSeedSnapshot();
 
 const INITIAL_ASSISTANT_MESSAGES: AssistantMessage[] = [
   {
     id: 'msg-welcome',
     role: 'assistant',
     content:
-      'Welcome to the RasoiSutra Kitchen Assistant (Local Prototype). I read your live pantry, use-soon ingredients, and taste preferences to suggest meals, substitutions, and quick cooking plans.',
+      'Welcome to the RasoiSutra Kitchen Assistant (Local Prototype). Add ingredients to your pantry and I will help suggest meals, substitutions, and quick cooking plans.',
     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    suggestedRecipeIds: ['r-alu-posto', 'r-palak-paneer'],
   },
 ];
+
+function commitPantryUpdate(
+  state: KitchenState,
+  nextPantry: PantryItem[]
+): Pick<KitchenState, 'pantry' | 'pantryByUser'> {
+  if (!state.activeUserId) {
+    return { pantry: nextPantry, pantryByUser: state.pantryByUser };
+  }
+  return {
+    pantry: nextPantry,
+    pantryByUser: {
+      ...state.pantryByUser,
+      [state.activeUserId]: nextPantry,
+    },
+  };
+}
+
+function getPersistedUserId(): string | null {
+  try {
+    const raw = localStorage.getItem('rasoisutra-auth-state-v1');
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed?.state?.currentUser?.id ?? null;
+  } catch {
+    return null;
+  }
+}
 
 export const useKitchenStore = create<KitchenState>()(
   persist(
     (set, get) => ({
-      pantry: seed.pantry,
+      activeUserId: null,
+      pantryByUser: {},
+      pantry: [],
       recipes: kitchenService.getCatalogRecipes(),
       preferences: seed.preferences,
       mealPlan: seed.mealPlan,
@@ -84,58 +119,97 @@ export const useKitchenStore = create<KitchenState>()(
       assistantMessages: INITIAL_ASSISTANT_MESSAGES,
       activeRecipeId: null,
 
+      syncActiveUser: (userId) =>
+        set((state) => {
+          if (!userId) {
+            return { activeUserId: null, pantry: [] };
+          }
+          const userPantry = state.pantryByUser[userId] ?? [];
+          if (state.activeUserId === userId && state.pantry === userPantry) {
+            return state;
+          }
+          return {
+            activeUserId: userId,
+            pantry: userPantry,
+            pantryByUser:
+              state.pantryByUser[userId] !== undefined
+                ? state.pantryByUser
+                : { ...state.pantryByUser, [userId]: [] },
+          };
+        }),
+
+      initializeEmptyUserPantry: (userId) =>
+        set((state) => ({
+          activeUserId: userId,
+          pantry: [],
+          pantryByUser: {
+            ...state.pantryByUser,
+            [userId]: [],
+          },
+        })),
+
       openRecipeModal: (recipeId) => set({ activeRecipeId: recipeId }),
       closeRecipeModal: () => set({ activeRecipeId: null }),
 
       addPantryItem: (item) =>
-        set((state) => ({
-          pantry: [
+        set((state) => {
+          const nextPantry: PantryItem[] = [
             {
               ...item,
               id: createId('p'),
               addedAt: new Date().toISOString().slice(0, 10),
             },
             ...state.pantry,
-          ],
-        })),
+          ];
+          return commitPantryUpdate(state, nextPantry);
+        }),
 
       addMultiplePantryItems: (items) =>
         set((state) => {
           const existingNames = new Set(state.pantry.map((i) => i.name.toLowerCase()));
-          const fresh = items
+          const fresh: PantryItem[] = items
             .filter((item) => !existingNames.has(item.name.toLowerCase()))
             .map((item) => ({
               ...item,
               id: createId('p'),
               addedAt: new Date().toISOString().slice(0, 10),
             }));
-          return { pantry: [...fresh, ...state.pantry] };
+          return commitPantryUpdate(state, [...fresh, ...state.pantry]);
         }),
 
       updatePantryItem: (id, updates) =>
-        set((state) => ({
-          pantry: state.pantry.map((item) =>
-            item.id === id ? { ...item, ...updates } : item
-          ),
-        })),
+        set((state) =>
+          commitPantryUpdate(
+            state,
+            state.pantry.map((item) =>
+              item.id === id ? { ...item, ...updates } : item
+            )
+          )
+        ),
 
       removePantryItem: (id) =>
-        set((state) => ({
-          pantry: state.pantry.filter((item) => item.id !== id),
-        })),
+        set((state) =>
+          commitPantryUpdate(
+            state,
+            state.pantry.filter((item) => item.id !== id)
+          )
+        ),
 
       toggleUseSoon: (id) =>
-        set((state) => ({
-          pantry: state.pantry.map((item) =>
-            item.id === id
-              ? {
-                  ...item,
-                  freshness: item.freshness === 'Use Soon' ? 'Fresh' : 'Use Soon',
-                  daysUntilUse: item.freshness === 'Use Soon' ? 7 : 2,
-                }
-              : item
-          ),
-        })),
+        set((state) =>
+          commitPantryUpdate(
+            state,
+            state.pantry.map((item) =>
+              item.id === id
+                ? {
+                    ...item,
+                    freshness: item.freshness === 'Use Soon' ? 'Fresh' : 'Use Soon',
+                    daysUntilUse: item.freshness === 'Use Soon' ? 7 : 2,
+                  }
+                : item
+            )
+          )
+        ),
 
       updatePreferences: (updates) =>
         set((state) => ({
@@ -237,19 +311,46 @@ export const useKitchenStore = create<KitchenState>()(
 
       resetToDemoData: () => {
         const fresh = kitchenService.getSeedSnapshot();
-        set({
-          pantry: fresh.pantry,
+        set((state) => ({
+          ...commitPantryUpdate(state, fresh.pantry),
           preferences: fresh.preferences,
           mealPlan: fresh.mealPlan,
           shoppingList: fresh.shoppingList,
           savedRecipeIds: fresh.savedRecipeIds,
           assistantMessages: INITIAL_ASSISTANT_MESSAGES,
-        });
+        }));
       },
     }),
     {
       name: 'rasoisutra-kitchen-state-v1',
+      version: 2,
+      migrate: (persistedState: unknown, version) => {
+        const state = (persistedState ?? {}) as Partial<KitchenState>;
+        if (version < 2) {
+          // Preserve only real user-added/confirmed items from the legacy single-pantry schema
+          // while ensuring pre-populated mock/demo seed items never appear as user inventory.
+          const legacyUserItems = Array.isArray(state.pantry)
+            ? state.pantry.filter((item) => !DEMO_PANTRY_IDS.has(item.id))
+            : [];
+          const existingUserId = getPersistedUserId();
+          const nextByUser: Record<string, PantryItem[]> = {
+            ...(state.pantryByUser ?? {}),
+          };
+          if (existingUserId && nextByUser[existingUserId] === undefined) {
+            nextByUser[existingUserId] = legacyUserItems;
+          }
+          return {
+            ...state,
+            activeUserId: existingUserId,
+            pantryByUser: nextByUser,
+            pantry: existingUserId ? nextByUser[existingUserId] ?? [] : [],
+          } as KitchenState;
+        }
+        return state as KitchenState;
+      },
       partialize: (state) => ({
+        activeUserId: state.activeUserId,
+        pantryByUser: state.pantryByUser,
         pantry: state.pantry,
         preferences: state.preferences,
         mealPlan: state.mealPlan,

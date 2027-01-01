@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { ArrowRight } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import { Button } from '../ui/primitives';
-import { InteractiveSoupBowl } from './InteractiveSoupBowl';
+import { WorldFoodSlider } from './WorldFoodSlider';
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,10 +17,10 @@ export function HeroSection() {
 
     const ctx = gsap.context(() => {
       gsap.from('[data-hero-reveal]', {
-        y: 20,
+        y: 24,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.09,
+        duration: 0.72,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
@@ -38,6 +38,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
+      data-hero-section
       className="relative overflow-hidden bg-[#2D5A4C] text-[#FAF8F4]"
     >
       <div
@@ -45,23 +46,26 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 82% 18%, rgba(224,122,63,0.18) 0%, transparent 45%), radial-gradient(circle at 12% 85%, rgba(242,183,73,0.1) 0%, transparent 42%)',
+            'radial-gradient(circle at 80% 20%, rgba(224,122,63,0.16) 0%, transparent 48%), radial-gradient(circle at 12% 84%, rgba(242,183,73,0.1) 0%, transparent 44%)',
         }}
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-5 py-14 sm:px-8 sm:py-18 lg:py-22">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 flex flex-col justify-center">
+      <div className="relative mx-auto max-w-[1280px] px-4 py-16 sm:px-8 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div
+            data-hero-parallax-text
+            className="lg:col-span-6 flex flex-col justify-center"
+          >
             <p
               data-hero-reveal
-              className="text-sm font-medium text-[#F2B749] mb-4"
+              className="text-[13px] font-semibold tracking-[0.04em] text-[#F2B749] mb-4"
             >
               Personal Kitchen Intelligence Platform
             </p>
 
             <h1
               data-hero-reveal
-              className="font-devanagari text-[clamp(2.15rem,4.1vw,3.45rem)] font-semibold leading-[1.22] tracking-[-0.01em] text-[#FAF8F4]"
+              className="font-devanagari text-[clamp(2.4rem,4.6vw,3.85rem)] font-semibold leading-[1.18] tracking-[-0.015em] text-[#FAF8F4]"
               style={{ textWrap: 'balance' }}
             >
               आपकी रसोई आपकी सोच से भी ज़्यादा जानती है।
@@ -69,14 +73,14 @@ export function HeroSection() {
 
             <p
               data-hero-reveal
-              className="mt-5 max-w-xl text-base sm:text-[1.08rem] leading-[1.68] text-[#E6E0D7]"
+              className="mt-6 max-w-xl text-base sm:text-[17px] leading-[1.7] text-[#E6E0D7]"
             >
               Discover what you can cook, personalise your recipes and make smarter use of every ingredient with RasoiSutra.
             </p>
 
             <div
               data-hero-reveal
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-8 flex flex-wrap items-center gap-4"
             >
               <Link to={primaryHref}>
                 <Button variant="gold" size="lg">
@@ -92,8 +96,12 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div data-hero-reveal className="lg:col-span-6 flex items-stretch">
-            <InteractiveSoupBowl />
+          <div
+            data-hero-reveal
+            data-hero-parallax-stage
+            className="lg:col-span-6 flex items-center"
+          >
+            <WorldFoodSlider />
           </div>
         </div>
       </div>

@@ -1,5 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Camera, Plus, Search, Trash2 } from 'lucide-react';
+import { EmptyPantryState } from '../components/pantry/EmptyPantryState';
 import { Button, Input, Select } from '../components/ui/primitives';
 import { INGREDIENT_CATEGORIES } from '../data/mockData';
 import { cn } from '../lib/utils';
@@ -7,6 +9,10 @@ import { useKitchenStore } from '../store/useKitchenStore';
 import { FreshnessStatus, IngredientCategory } from '../types';
 
 export function PantryPage({ onOpenUpload }: { onOpenUpload: () => void }) {
+  const location = useLocation();
+  const addFormRef = useRef<HTMLFormElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+
   const pantry = useKitchenStore((s) => s.pantry);
   const addPantryItem = useKitchenStore((s) => s.addPantryItem);
   const removePantryItem = useKitchenStore((s) => s.removePantryItem);
@@ -22,6 +28,19 @@ export function PantryPage({ onOpenUpload }: { onOpenUpload: () => void }) {
   const [freshness, setFreshness] = useState<FreshnessStatus>('Fresh');
   const [daysUntilUse, setDaysUntilUse] = useState('4');
   const [notes, setNotes] = useState('');
+
+  const focusAddIngredient = () => {
+    addFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.setTimeout(() => {
+      nameInputRef.current?.focus();
+    }, 250);
+  };
+
+  useEffect(() => {
+    if (location.hash === '#add-ingredient') {
+      focusAddIngredient();
+    }
+  }, [location.hash]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -75,8 +94,10 @@ export function PantryPage({ onOpenUpload }: { onOpenUpload: () => void }) {
 
       {/* Add Ingredient Form */}
       <form
+        id="add-ingredient"
+        ref={addFormRef}
         onSubmit={handleAdd}
-        className="mt-8 rs-card p-6"
+        className="mt-8 rs-card p-6 scroll-mt-24"
       >
         <h2 className="font-display text-xl font-semibold text-[#241E1C] mb-4">
           Add Ingredient Manually
@@ -87,6 +108,7 @@ export function PantryPage({ onOpenUpload }: { onOpenUpload: () => void }) {
               Ingredient name
             </label>
             <Input
+              ref={nameInputRef}
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -166,81 +188,91 @@ export function PantryPage({ onOpenUpload }: { onOpenUpload: () => void }) {
         </div>
       </form>
 
-      {/* Filters & Search */}
-      <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="relative flex-1 max-w-md">
-          <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5A524C]"
-            aria-hidden="true"
+      {/* Empty Pantry vs. Filters & Grid */}
+      {pantry.length === 0 ? (
+        <div className="mt-8">
+          <EmptyPantryState
+            onAddFirstIngredient={focusAddIngredient}
+            onOpenUpload={onOpenUpload}
           />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search pantry ingredients..."
-            aria-label="Search pantry ingredients"
-            className="pl-10"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value as 'All' | IngredientCategory)}
-            aria-label="Filter by category"
-            className="w-auto min-w-[170px]"
-          >
-            <option value="All">All Categories</option>
-            {INGREDIENT_CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </Select>
-
-          <div className="flex items-center gap-1 rounded-[10px] border border-[rgba(36,30,28,0.14)] bg-white p-1">
-            {(['All', 'Use Soon', 'Fresh', 'Staple'] as const).map((status) => (
-              <button
-                key={status}
-                type="button"
-                onClick={() => setFreshnessFilter(status)}
-                className={cn(
-                  'px-3 py-1.5 text-xs font-semibold rounded-[7px] transition-colors cursor-pointer whitespace-nowrap',
-                  freshnessFilter === status
-                    ? 'bg-[#2D5A4C] text-[#FAF8F4]'
-                    : 'text-[#5A524C] hover:text-[#241E1C]'
-                )}
-              >
-                {status}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Pantry Grid */}
-      {filtered.length === 0 ? (
-        <div className="mt-8 rs-card p-10 text-center">
-          <p className="font-display text-xl font-semibold text-[#241E1C]">
-            No ingredients match your filters
-          </p>
-          <p className="mt-2 text-sm text-[#5A524C]">
-            Clear your search or add a new item above.
-          </p>
-          <div className="mt-5">
-            <Button
-              variant="goldOutline"
-              onClick={() => {
-                setSearch('');
-                setCategoryFilter('All');
-                setFreshnessFilter('All');
-              }}
-            >
-              Show All Items
-            </Button>
-          </div>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <>
+          {/* Filters & Search */}
+          <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="relative flex-1 max-w-md">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5A524C]"
+                aria-hidden="true"
+              />
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search pantry ingredients..."
+                aria-label="Search pantry ingredients"
+                className="pl-10"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value as 'All' | IngredientCategory)}
+                aria-label="Filter by category"
+                className="w-auto min-w-[170px]"
+              >
+                <option value="All">All Categories</option>
+                {INGREDIENT_CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </Select>
+
+              <div className="flex items-center gap-1 rounded-[10px] border border-[rgba(36,30,28,0.14)] bg-white p-1">
+                {(['All', 'Use Soon', 'Fresh', 'Staple'] as const).map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => setFreshnessFilter(status)}
+                    className={cn(
+                      'px-3 py-1.5 text-xs font-semibold rounded-[7px] transition-colors cursor-pointer whitespace-nowrap',
+                      freshnessFilter === status
+                        ? 'bg-[#2D5A4C] text-[#FAF8F4]'
+                        : 'text-[#5A524C] hover:text-[#241E1C]'
+                    )}
+                  >
+                    {status}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Pantry Grid */}
+          {filtered.length === 0 ? (
+            <div className="mt-8 rs-card p-10 text-center">
+              <p className="font-display text-xl font-semibold text-[#241E1C]">
+                No ingredients match your filters
+              </p>
+              <p className="mt-2 text-sm text-[#5A524C]">
+                Clear your search or add a new item above.
+              </p>
+              <div className="mt-5">
+                <Button
+                  variant="goldOutline"
+                  onClick={() => {
+                    setSearch('');
+                    setCategoryFilter('All');
+                    setFreshnessFilter('All');
+                  }}
+                >
+                  Show All Items
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((item) => {
             const isSoon = item.freshness === 'Use Soon';
             return (
@@ -298,7 +330,9 @@ export function PantryPage({ onOpenUpload }: { onOpenUpload: () => void }) {
               </article>
             );
           })}
-        </div>
+          </div>
+          )}
+        </>
       )}
     </div>
   );

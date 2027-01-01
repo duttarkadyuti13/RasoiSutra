@@ -11,6 +11,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { predictCuisinesFromQuiz } from '../lib/cuisinePredictor';
+import { useKitchenStore } from './useKitchenStore';
 import {
   CuisinePrediction,
   CuisineType,
@@ -144,6 +145,8 @@ export const useAuthStore = create<AuthState>()(
           ],
         }));
 
+        useKitchenStore.getState().initializeEmptyUserPantry(profile.id);
+
         return { ok: true };
       },
 
@@ -164,6 +167,7 @@ export const useAuthStore = create<AuthState>()(
           };
         }
 
+        useKitchenStore.getState().syncActiveUser(record.profile.id);
         set({ isAuthenticated: true, currentUser: record.profile });
         return { ok: true, redirectTo: getResumePath(record.profile) };
       },
@@ -205,6 +209,7 @@ export const useAuthStore = create<AuthState>()(
           onboardingCompleted: true,
           createdAt: new Date().toISOString().slice(0, 10),
         };
+        useKitchenStore.getState().syncActiveUser(demoProfile.id);
         set({ isAuthenticated: true, currentUser: demoProfile, otpTarget: null });
       },
 
@@ -229,7 +234,10 @@ export const useAuthStore = create<AuthState>()(
         return { ok: true };
       },
 
-      logout: () => set({ isAuthenticated: false, currentUser: null, otpTarget: null }),
+      logout: () => {
+        useKitchenStore.getState().syncActiveUser(null);
+        set({ isAuthenticated: false, currentUser: null, otpTarget: null });
+      },
 
       updateQuizAnswers: (partial) =>
         set((state) => {

@@ -24,8 +24,8 @@ const BENEFITS = [
 
 export function BenefitsSection() {
   return (
-    <section id="about" className="py-20 sm:py-24 bg-[#FAF8F4]">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <section id="about" className="py-16 sm:py-24 bg-[#FAF8F4]">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
         <SectionHeading
           kicker="Built Around Real Households"
           title="Practical benefits without invented numbers or hype."
@@ -36,16 +36,17 @@ export function BenefitsSection() {
           {BENEFITS.map((item) => (
             <div
               key={item.title}
-              className="rs-card p-6 flex flex-col justify-between"
+              data-scroll-card
+              className="rs-card rs-card-interactive p-6 sm:p-8 flex flex-col justify-between"
             >
               <div>
-                <p className="text-xs font-semibold text-[#E07A3F] mb-2">
+                <p className="text-[13px] font-semibold tracking-[0.02em] text-[#E07A3F] mb-2">
                   {item.audience}
                 </p>
                 <h3 className="font-display text-xl font-semibold text-[#241E1C] leading-snug">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#5A524C]">
+                <p className="mt-4 text-[15px] leading-[1.65] text-[#5A524C]">
                   {item.detail}
                 </p>
               </div>

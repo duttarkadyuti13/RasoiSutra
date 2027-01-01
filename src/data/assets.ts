@@ -10,4 +10,7 @@ export const ASSETS = {
   mealPasta: '/src/assets/images/meal_pasta_1798573027982.jpg',
   mealNoodles: '/src/assets/images/meal_noodles_1798573028304.jpg',
   mealTacos: '/src/assets/images/meal_tacos_1798573028726.jpg',
+  worldRamen: '/src/assets/images/world_japanese_ramen_1798824123604.jpg',
+  worldThaiCurry: '/src/assets/images/world_thai_curry_1798824125385.jpg',
+  worldMezze: '/src/assets/images/world_mediterranean_mezze_1798824124337.jpg',
 } as const;

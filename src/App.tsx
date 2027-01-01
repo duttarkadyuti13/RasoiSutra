@@ -24,6 +24,19 @@ import { QuizPage } from './pages/onboarding/QuizPage';
 import { PantryPage } from './pages/PantryPage';
 import { PreferencesPage } from './pages/PreferencesPage';
 import { SignupPage } from './pages/SignupPage';
+import { useAuthStore } from './store/useAuthStore';
+import { useKitchenStore } from './store/useKitchenStore';
+
+function KitchenUserSync() {
+  const userId = useAuthStore((s) => s.currentUser?.id ?? null);
+  const syncActiveUser = useKitchenStore((s) => s.syncActiveUser);
+
+  useEffect(() => {
+    syncActiveUser(userId);
+  }, [userId, syncActiveUser]);
+
+  return null;
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -46,6 +59,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <KitchenUserSync />
       <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#241E1C]">
         <Navbar />
         <main className="flex-1">

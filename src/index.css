@@ -1,7 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  /* Core RasoiSutra brand tokens */
+  /* 8-Point Spatial Grid Tokens */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+
+  /* 60-30-10 Color System
+   * 60% Dominant Neutral Canvas: #FAF8F4 / #F7F5EF
+   * 30% Structural Secondary Surfaces: #2D5A4C / #F4EFE7 / #FFFFFF / #241E1C
+   * 10% High-Intent Accent: #F2B749 (Gold) / #E07A3F (Spice)
+   */
   --rs-primary: #2D5A4C;
   --rs-primary-deep: #204237;
   --rs-primary-soft: #E9F0ED;
@@ -30,7 +46,7 @@
 
   /* Radii & Shadows */
   --radius-card: 16px;
-  --radius-control: 10px;
+  --radius-control: 8px;
   --shadow-subtle: 0 1px 2px rgba(36, 30, 28, 0.04), 0 8px 24px -12px rgba(36, 30, 28, 0.09);
   --shadow-hover: 0 2px 6px rgba(36, 30, 28, 0.05), 0 18px 36px -16px rgba(36, 30, 28, 0.14);
 }
@@ -95,7 +111,11 @@
   .rs-card-interactive:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-hover);
-    border-color: rgba(196, 139, 31, 0.4);
+    border-color: rgba(196, 139, 31, 0.45);
+  }
+
+  .rs-card-interactive:active {
+    transform: scale(0.985);
   }
 
   .rs-card-warm {
@@ -127,11 +147,11 @@
   .rs-cta-gold:hover {
     background-color: var(--rs-gold-hover);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px -6px rgba(196, 139, 31, 0.55);
+    box-shadow: 0 8px 20px -6px rgba(196, 139, 31, 0.55);
   }
 
   .rs-cta-gold:active {
-    transform: translateY(0);
+    transform: scale(0.96);
   }
 
   .rs-cta-gold-outline {
@@ -148,6 +168,10 @@
     transform: translateY(-1px);
   }
 
+  .rs-cta-gold-outline:active {
+    transform: scale(0.96);
+  }
+
   .rs-cta-gold-outline-light {
     background-color: rgba(242, 183, 73, 0.08);
     color: #FAF8F4;
@@ -159,6 +183,65 @@
   .rs-cta-gold-outline-light:hover {
     background-color: rgba(242, 183, 73, 0.2);
     transform: translateY(-1px);
+  }
+
+  .rs-cta-gold-outline-light:active {
+    transform: scale(0.96);
+  }
+
+  /* Tactile click ripple burst */
+  .rs-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    transform: scale(0);
+    opacity: 0.42;
+    animation: rs-ripple-burst 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Smooth accordion micro-interaction */
+  .rs-accordion-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 220ms ease;
+  }
+
+  .rs-accordion-grid[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .rs-accordion-inner {
+    overflow: hidden;
+  }
+}
+
+@keyframes rs-ripple-burst {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes rs-slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rs-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

@@ -11,6 +11,7 @@ import {
   Utensils,
 } from 'lucide-react';
 import { FinalCtaSection } from '../components/landing/FinalCtaSection';
+import { EmptyPantryState } from '../components/pantry/EmptyPantryState';
 import { RecipeCard } from '../components/recipe/RecipeCard';
 import { Button, Input } from '../components/ui/primitives';
 import { INGREDIENT_CATEGORIES } from '../data/mockData';
@@ -200,100 +201,109 @@ export function DashboardPage({ onOpenUpload }: { onOpenUpload: () => void }) {
           </Link>
         </div>
 
-        {/* E. Quick Add & F. Use-First Suggestions */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <form
-            onSubmit={handleQuickAdd}
-            className="lg:col-span-7 rs-card p-6 flex flex-col justify-between"
-          >
-            <div>
-              <h2 className="font-display text-xl font-semibold text-[#241E1C]">
-                Quick Add Ingredient
-              </h2>
-              <p className="mt-1 text-sm text-[#5A524C]">
-                Log fresh produce or staples — your recommendations update right away.
-              </p>
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <Input
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
-                  placeholder="Ingredient name"
-                  aria-label="Ingredient name"
-                />
-                <Input
-                  value={newQty}
-                  onChange={(e) => setNewQty(e.target.value)}
-                  placeholder="Quantity (e.g., 500 g)"
-                  aria-label="Quantity"
-                />
-                <select
-                  value={newCategory}
-                  onChange={(e) => setNewCategory(e.target.value as IngredientCategory)}
-                  aria-label="Category"
-                  className="w-full rounded-[10px] border border-[rgba(36,30,28,0.18)] bg-white px-3.5 py-2.5 text-sm text-[#241E1C] min-h-[42px]"
-                >
-                  {INGREDIENT_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
+        {/* E. Empty State vs. Quick Add & Use-First Suggestions */}
+        {pantry.length === 0 ? (
+          <div className="mt-8">
+            <EmptyPantryState
+              onAddFirstIngredient={() => navigate('/pantry#add-ingredient')}
+              onOpenUpload={onOpenUpload}
+            />
+          </div>
+        ) : (
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form
+              onSubmit={handleQuickAdd}
+              className="lg:col-span-7 rs-card p-6 flex flex-col justify-between"
+            >
+              <div>
+                <h2 className="font-display text-xl font-semibold text-[#241E1C]">
+                  Quick Add Ingredient
+                </h2>
+                <p className="mt-1 text-sm text-[#5A524C]">
+                  Log fresh produce or staples — your recommendations update right away.
+                </p>
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <Input
+                    value={newName}
+                    onChange={(e) => setNewName(e.target.value)}
+                    placeholder="Ingredient name"
+                    aria-label="Ingredient name"
+                  />
+                  <Input
+                    value={newQty}
+                    onChange={(e) => setNewQty(e.target.value)}
+                    placeholder="Quantity (e.g., 500 g)"
+                    aria-label="Quantity"
+                  />
+                  <select
+                    value={newCategory}
+                    onChange={(e) => setNewCategory(e.target.value as IngredientCategory)}
+                    aria-label="Category"
+                    className="w-full rounded-[10px] border border-[rgba(36,30,28,0.18)] bg-white px-3.5 py-2.5 text-sm text-[#241E1C] min-h-[42px]"
+                  >
+                    {INGREDIENT_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs text-[#2D5A4C] font-medium">
+                  {addedBanner || 'Saved locally in your browser'}
+                </span>
+                <Button type="submit" variant="gold" size="sm">
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Add to Pantry
+                </Button>
+              </div>
+            </form>
+
+            <div className="lg:col-span-5 rs-card-forest p-6 flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-semibold text-[#F2B749] mb-1">
+                  Use-First Suggestions
+                </p>
+                <h2 className="font-display text-xl font-semibold text-[#FAF8F4]">
+                  Ingredients needing attention
+                </h2>
+                {useSoonItems.length === 0 ? (
+                  <p className="mt-3 text-sm text-[#DED7CD]">
+                    All recorded ingredients are Fresh or Staple right now.
+                  </p>
+                ) : (
+                  <ul className="mt-4 divide-y divide-[rgba(250,248,244,0.14)]">
+                    {useSoonItems.slice(0, 4).map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex items-center justify-between py-2.5 text-sm"
+                      >
+                        <span className="font-medium text-[#FAF8F4]">{item.name}</span>
+                        <span className="text-xs text-[#F2B749] tabular-nums">
+                          {item.quantity}
+                          {item.daysUntilUse !== undefined
+                            ? ` · ~${item.daysUntilUse}d`
+                            : ''}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="mt-5">
+                <Link to="/pantry">
+                  <Button variant="goldOutlineLight" size="sm">
+                    Review Pantry
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button>
+                </Link>
               </div>
             </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-[#2D5A4C] font-medium">
-                {addedBanner || 'Saved locally in your browser'}
-              </span>
-              <Button type="submit" variant="gold" size="sm">
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                Add to Pantry
-              </Button>
-            </div>
-          </form>
-
-          <div className="lg:col-span-5 rs-card-forest p-6 flex flex-col justify-between">
-            <div>
-              <p className="text-xs font-semibold text-[#F2B749] mb-1">
-                Use-First Suggestions
-              </p>
-              <h2 className="font-display text-xl font-semibold text-[#FAF8F4]">
-                Ingredients needing attention
-              </h2>
-              {useSoonItems.length === 0 ? (
-                <p className="mt-3 text-sm text-[#DED7CD]">
-                  All recorded ingredients are Fresh or Staple right now.
-                </p>
-              ) : (
-                <ul className="mt-4 divide-y divide-[rgba(250,248,244,0.14)]">
-                  {useSoonItems.slice(0, 4).map((item) => (
-                    <li
-                      key={item.id}
-                      className="flex items-center justify-between py-2.5 text-sm"
-                    >
-                      <span className="font-medium text-[#FAF8F4]">{item.name}</span>
-                      <span className="text-xs text-[#F2B749] tabular-nums">
-                        {item.quantity}
-                        {item.daysUntilUse !== undefined
-                          ? ` · ~${item.daysUntilUse}d`
-                          : ''}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className="mt-5">
-              <Link to="/pantry">
-                <Button variant="goldOutlineLight" size="sm">
-                  Review Pantry
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Button>
-              </Link>
-            </div>
           </div>
-        </div>
+        )}
 
         {/* D. Personalised Recipe Recommendations */}
         <div className="mt-12">
@@ -303,7 +313,9 @@ export function DashboardPage({ onOpenUpload }: { onOpenUpload: () => void }) {
                 Personalised Recipe Recommendations
               </h2>
               <p className="mt-1 text-sm text-[#5A524C]">
-                Matched to your confirmed cuisines, stocked pantry, and cooking time.
+                {pantry.length === 0
+                  ? 'Explore dishes matching your cuisines — add pantry ingredients to rank by what you have.'
+                  : 'Matched to your confirmed cuisines, stocked pantry, and cooking time.'}
               </p>
             </div>
 
