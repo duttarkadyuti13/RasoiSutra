@@ -245,6 +245,53 @@
   }
 }
 
+@keyframes rs-marquee-up {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes rs-marquee-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes rs-pop-card {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.rs-lane-up {
+  animation: rs-marquee-up 46s linear infinite;
+  will-change: transform;
+}
+
+.rs-lane-down {
+  animation: rs-marquee-down 46s linear infinite;
+  will-change: transform;
+}
+
+.rs-lane-track:hover {
+  animation-play-state: paused;
+}
+
+.rs-lane-paused {
+  animation-play-state: paused !important;
+}
+
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   html {
